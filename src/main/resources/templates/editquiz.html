@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit quiz | Quiz Platform</title>
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+</head>
+<body>
+<header>
+    <strong>Quiz Platform</strong>
+    <form th:action="@{/logout}" method="post"><button class="btn plain">Log out</button></form>
+</header>
+<main class="">
+    <div class="card">
+        <h1>Edit quiz</h1>
+        <form th:action="@{/editquiz}" th:method="put">
+            <label>Question ID <input type="number" name="id" th:value="${question.id}" readonly></label>
+            <label>Question <input type="text" name="questionText" th:value="${question.questionText}" required></label>
+            <label th:each="option, stat : ${question.options}">
+                <span th:text="'Option ' + ${stat.count}"></span>
+                <input type="text" name="options" th:value="${option}" required>
+            </label>
+            <label>Correct answer (type it exactly as the option) <input type="text" name="correctAnswer" th:value="${question.correctAnswer}" required></label>
+            <div class="actions">
+                <button class="btn">Save changes</button>
+                <a th:href="@{/quizlist}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

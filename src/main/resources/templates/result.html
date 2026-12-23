@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Result | Quiz Platform</title>
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+</head>
+<body>
+<header>
+    <strong>Quiz Platform</strong>
+    <form th:action="@{/logout}" method="post"><button class="btn plain">Log out</button></form>
+</header>
+<main class="narrow">
+    <div class="card center">
+        <h1>Your result</h1>
+        <div th:if="${score != null}">
+            <p class="score" th:text="${score + ' / ' + total}"></p>
+            <p>correct answers</p>
+        </div>
+        <p th:if="${score == null}">No result to show. Take the quiz first.</p>
+        <a class="btn" th:href="@{/quiz}">Take the quiz again</a>
+    </div>
+</main>
+</body>
+</html>
+

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in | Quiz Platform</title>
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+</head>
+<body>
+<header>
+    <strong>Quiz Platform</strong>
+</header>
+<main class="narrow">
+    <div class="card">
+        <h1>Log in</h1>
+        <p class="error" th:if="${param.error}">Wrong username or password.</p>
+        <p class="success" th:if="${param.success}">Account created. Please log in.</p>
+        <p class="success" th:if="${param.logout}">You have been logged out.</p>
+        <form th:action="@{/login}" method="post">
+            <label>Username <input type="text" name="username" required></label>
+            <label>Password <input type="password" name="password" required minlength="6"></label>
+            <button class="btn">Log in</button>
+        </form>
+        <p>New here? <a th:href="@{/register}">Create an account</a></p>
+    </div>
+</main>
+</body>
+</html>

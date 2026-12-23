@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quiz | Quiz Platform</title>
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+</head>
+<body>
+<header>
+    <strong>Quiz Platform</strong>
+    <form th:action="@{/logout}" method="post"><button class="btn plain">Log out</button></form>
+</header>
+<main class="">
+    <h1>Take the quiz</h1>
+    <p th:if="${#lists.isEmpty(questions)}">No questions are available yet.</p>
+    <form th:action="@{/submit}" method="post">
+        <div class="card" th:each="q, stat : ${questions}">
+            <fieldset>
+                <legend th:text="${stat.count + '. ' + q.questionText}"></legend>
+                <label class="option" th:each="option : ${q.options}">
+                    <input type="radio" th:name="${q.id}" th:value="${option}" required>
+                    <span th:text="${option}"></span>
+                </label>
+            </fieldset>
+        </div>
+        <button class="btn" th:unless="${#lists.isEmpty(questions)}">Submit answers</button>
+    </form>
+</main>
+</body>
+</html>

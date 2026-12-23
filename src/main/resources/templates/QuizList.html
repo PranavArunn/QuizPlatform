@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quiz list | Quiz Platform</title>
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+</head>
+<body>
+<header>
+    <strong>Quiz Platform</strong>
+    <form th:action="@{/logout}" method="post"><button class="btn plain">Log out</button></form>
+</header>
+<main class="">
+    <h1>All questions</h1>
+    <p><a class="btn" th:href="@{/addquiz}">Add quiz</a></p>
+    <p th:if="${#lists.isEmpty(questions)}">No questions yet. Add the first one.</p>
+    <div class="card" th:each="q : ${questions}">
+        <h3 th:text="${q.id + '. ' + q.questionText}"></h3>
+        <ul><li th:each="option : ${q.options}" th:text="${option}"></li></ul>
+        <p class="success" th:text="'Correct answer: ' + ${q.correctAnswer}"></p>
+        <div class="actions">
+            <a class="btn plain" th:href="@{/editquiz/{id}(id=${q.id})}">Edit</a>
+            <form th:action="@{/deletequiz/{id}(id=${q.id})}" th:method="delete"
+                  onsubmit="return confirm('Delete this question?')">
+                <button class="btn danger">Delete</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>
